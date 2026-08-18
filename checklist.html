@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GoVoya - Packing Checklist</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --bg-main: #0b0f19;
+    --card-bg: #151e2e;
+    --card-border: #233045;
+    --input-bg: #1c273b;
+    --input-hover: #2a3a56;
+    
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --success: #10b981;
+    --success-hover: #059669;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --accent: #f472b6;
+    
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    --text-packed: #475569;
+    
+    --shadow-flat: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: var(--shadow-flat);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.page-title {
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+.page-subtitle {
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+.back-btn:hover {
+    background-color: var(--input-hover);
+    transform: translateX(-3px);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+input, select {
+    width: 100%;
+    height: 55px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    outline: none;
+    border-radius: 14px;
+    padding: 0 18px;
+    color: var(--text-main);
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    border-color: #3b82f6;
+}
+
+input::placeholder {
+    color: #475569;
+}
+
+.add-btn {
+    width: 100%;
+    height: 55px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: var(--primary);
+    transition: 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+}
+
+.add-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.category-card {
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.category-card h2 {
+    color: var(--text-main);
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.item-list {
+    list-style: none;
+}
+
+.item-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 12px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    transition: 0.2s;
+}
+
+.item-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+    cursor: pointer;
+}
+
+.item-text {
+    font-size: 15px;
+    color: var(--text-main);
+    transition: 0.2s;
+}
+
+.item-packed .item-text {
+    text-decoration: line-through;
+    color: var(--text-packed);
+}
+
+.check-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    transition: 0.2s;
+}
+
+.item-packed .check-circle {
+    background-color: var(--success);
+    border-color: var(--success);
+    color: white;
+}
+
+.delete-btn {
+    border: none;
+    background-color: transparent;
+    color: var(--text-muted);
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    color: var(--danger);
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+.progress-container {
+    margin-top: 30px;
+    margin-bottom: 10px;
+    background-color: var(--input-bg);
+    border-radius: 10px;
+    height: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--success);
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.progress-text {
+    text-align: right;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 40px 0;
+    font-style: italic;
+}
+
+.footer {
+    margin-top: 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+@media(max-width: 768px) {
+    .page-title { font-size: 2rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .container { padding: 25px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <button class="back-btn" onclick="window.location.href='index.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Dashboard
+    </button>
+
+    <div class="header">
+        <h1 class="page-title">
+            <i class="fa-solid fa-list-check" style="color: var(--accent);"></i> Smart Checklist
+        </h1>
+        <p class="page-subtitle">
+            Organize your packing list and track your preparation progress.
+        </p>
+    </div>
+
+    <div class="form-grid">
+        <input type="text" id="itemName" placeholder="Item Name (e.g. Passport, Charger)">
+        <select id="itemCategory">
+            <option value="Documents">📝 Documents</option>
+            <option value="Clothing">👕 Clothing</option>
+            <option value="Electronics">📱 Electronics</option>
+            <option value="Toiletries">🧴 Toiletries</option>
+            <option value="Miscellaneous">🎒 Miscellaneous</option>
+        </select>
+    </div>
+
+    <button class="add-btn" onclick="addItem()">
+        <i class="fa-solid fa-plus"></i> Add to Checklist
+    </button>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="progress-text" id="progressText">0% Packed</div>
+
+    <div id="checklistContainer">
+        <div class="empty-state">Your checklist is empty. Add items above to get started.</div>
+    </div>
+
+    <div class="footer">
+        © 2026 GoVoya • Explore. Plan. Travel.
+    </div>
+
+</div>
+
+<script>
+// Data structure to hold items categorized
+let checklistData = {
+    "Documents": [],
+    "Clothing": [],
+    "Electronics": [],
+    "Toiletries": [],
+    "Miscellaneous": []
+};
+
+// Icon mapping for categories
+const categoryIcons = {
+    "Documents": '<i class="fa-solid fa-passport" style="color: #60a5fa;"></i>',
+    "Clothing": '<i class="fa-solid fa-shirt" style="color: #f472b6;"></i>',
+    "Electronics": '<i class="fa-solid fa-plug" style="color: #eab308;"></i>',
+    "Toiletries": '<i class="fa-solid fa-pump-soap" style="color: #38bdf8;"></i>',
+    "Miscellaneous": '<i class="fa-solid fa-suitcase" style="color: #c084fc;"></i>'
+};
+
+function addItem() {
+    const input = document.getElementById("itemName");
+    const categorySelect = document.getElementById("itemCategory");
+    
+    const itemName = input.value.trim();
+    const category = categorySelect.value;
+
+    if (itemName === "") {
+        alert("Please enter an item name.");
+        return;
+    }
+
+    checklistData[category].push({
+        name: itemName,
+        packed: false
+    });
+
+    input.value = "";
+    renderChecklist();
+}
+
+function toggleItem(category, index) {
+    checklistData[category][index].packed = !checklistData[category][index].packed;
+    renderChecklist();
+}
+
+function deleteItem(category, index) {
+    checklistData[category].splice(index, 1);
+    renderChecklist();
+}
+
+function updateProgress() {
+    let totalItems = 0;
+    let packedItems = 0;
+
+    for (const category in checklistData) {
+        totalItems += checklistData[category].length;
+        packedItems += checklistData[category].filter(item => item.packed).length;
+    }
+
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+
+    if (totalItems === 0) {
+        progressBar.style.width = "0%";
+        progressText.innerText = "0% Packed";
+    } else {
+        const percentage = Math.round((packedItems / totalItems) * 100);
+        progressBar.style.width = percentage + "%";
+        progressText.innerText = `${percentage}% Packed (${packedItems}/${totalItems})`;
+    }
+}
+
+function renderChecklist() {
+    const container = document.getElementById("checklistContainer");
+    container.innerHTML = "";
+    
+    let hasItems = false;
+
+    for (const category in checklistData) {
+        if (checklistData[category].length > 0) {
+            hasItems = true;
+            
+            let categoryHTML = `
+                <div class="category-card">
+                    <h2>${categoryIcons[category]} ${category}</h2>
+                    <ul class="item-list">
+            `;
+
+            checklistData[category].forEach((item, index) => {
+                const packedClass = item.packed ? "item-packed" : "";
+                const checkIcon = item.packed ? '<i class="fa-solid fa-check" style="font-size: 12px;"></i>' : '';
+                
+                categoryHTML += `
+                    <li class="${packedClass}">
+                        <div class="item-left" onclick="toggleItem('${category}', ${index})">
+                            <div class="check-circle">${checkIcon}</div>
+                            <span class="item-text">${item.name}</span>
+                        </div>
+                        <button class="delete-btn" onclick="deleteItem('${category}', ${index})">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </li>
+                `;
+            });
+
+            categoryHTML += `</ul></div>`;
+            container.innerHTML += categoryHTML;
+        }
+    }
+
+    if (!hasItems) {
+        container.innerHTML = `<div class="empty-state">Your checklist is empty. Add items above to get started.</div>`;
+    }
+
+    updateProgress();
+}
+
+// Initial render
+renderChecklist();
+</script>
+
+</body>
+</html>

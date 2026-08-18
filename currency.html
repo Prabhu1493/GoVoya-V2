@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GoVoya - Currency Converter</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --bg-main: #0b0f19;
+    --card-bg: #151e2e;
+    --card-border: #233045;
+    --input-bg: #1c273b;
+    --input-hover: #2a3a56;
+    
+    --primary: #22c55e;
+    --primary-hover: #16a34a;
+    --accent: #22c55e;
+    
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    
+    --shadow-flat: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    min-height: 100vh; padding: 30px; background-color: var(--bg-main); color: var(--text-main);
+    display: flex; justify-content: center; align-items: center;
+}
+
+.container {
+    width: 100%; max-width: 600px;
+    background-color: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 24px; padding: 40px; box-shadow: var(--shadow-flat);
+}
+
+.header { text-align: center; margin-bottom: 35px; }
+.page-title { font-size: 2.4rem; font-weight: 700; }
+.page-subtitle { color: var(--text-muted); margin-top: 8px; }
+
+.back-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background-color: var(--input-bg); border: 1px solid var(--card-border);
+    color: white; padding: 12px 20px; border-radius: 12px; cursor: pointer;
+    margin-bottom: 25px; transition: 0.2s; font-weight: 500;
+}
+.back-btn:hover { background-color: var(--input-hover); transform: translateX(-3px); }
+
+.converter-box { display: flex; flex-direction: column; gap: 20px; margin-bottom: 30px; }
+
+input, select {
+    width: 100%; height: 55px; background-color: var(--input-bg);
+    border: 1px solid var(--card-border); outline: none; border-radius: 14px;
+    padding: 0 18px; color: var(--text-main); font-size: 16px; transition: 0.3s;
+}
+input:focus, select:focus { border-color: var(--accent); }
+input::placeholder { color: #475569; }
+
+.row { display: flex; gap: 15px; align-items: center; }
+.row > div { flex: 1; }
+.swap-icon { color: var(--text-muted); font-size: 20px; padding: 10px; cursor: pointer; transition: 0.2s; }
+.swap-icon:hover { color: var(--text-main); transform: rotate(180deg); }
+
+.search-btn {
+    width: 100%; height: 55px; border: none; cursor: pointer; color: white;
+    font-weight: 600; border-radius: 14px; background-color: var(--primary);
+    transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 16px;
+}
+.search-btn:hover { background-color: var(--primary-hover); transform: translateY(-2px); }
+
+.footer { margin-top: 30px; text-align: center; color: var(--text-muted); font-size: 13px; }
+
+@media(max-width: 768px) { .container { padding: 25px; } .page-title { font-size: 2rem; } .row { flex-direction: column; } .swap-icon { transform: rotate(90deg); } .swap-icon:hover { transform: rotate(270deg); } }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <button class="back-btn" onclick="window.location.href='index.html'">
+        <i class="fa-solid fa-arrow-left"></i> Back
+    </button>
+
+    <div class="header">
+        <h1 class="page-title"><i class="fa-solid fa-money-bill-transfer" style="color: var(--accent);"></i> Currency</h1>
+        <p class="page-subtitle">Check live exchange rates instantly.</p>
+    </div>
+
+    <div class="converter-box">
+        <input type="number" id="amountInput" placeholder="Enter Amount" value="1">
+        
+        <div class="row">
+            <div>
+                <select id="fromCurrency">
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="INR" selected>INR - Indian Rupee</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="SGD">SGD - Singapore Dollar</option>
+                    <option value="AED">AED - UAE Dirham</option>
+                </select>
+            </div>
+            
+            <i class="fa-solid fa-right-left swap-icon" onclick="swapCurrencies()"></i>
+            
+            <div>
+                <select id="toCurrency">
+                    <option value="USD" selected>USD - US Dollar</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="SGD">SGD - Singapore Dollar</option>
+                    <option value="AED">AED - UAE Dirham</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <button class="search-btn" onclick="checkRates()">
+        <i class="fa-solid fa-magnifying-glass-chart"></i> Get Live Rate
+    </button>
+
+    <div class="footer">© 2026 GoVoya • Smart Travel Assistant</div>
+</div>
+
+<script>
+function swapCurrencies() {
+    let from = document.getElementById("fromCurrency");
+    let to = document.getElementById("toCurrency");
+    let temp = from.value;
+    from.value = to.value;
+    to.value = temp;
+}
+
+function checkRates() {
+    let amount = document.getElementById("amountInput").value;
+    let from = document.getElementById("fromCurrency").value;
+    let to = document.getElementById("toCurrency").value;
+
+    if (!amount) amount = 1;
+
+    let query = amount + " " + from + " to " + to;
+    window.open("https://www.google.com/search?q=" + encodeURIComponent(query), "_blank");
+}
+</script>
+</body>
+</html>

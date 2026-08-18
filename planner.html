@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GoVoya - Trip Planner</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --bg-main: #0b0f19;
+    --card-bg: #151e2e;
+    --card-border: #233045;
+    --input-bg: #1c273b;
+    --input-hover: #2a3a56;
+    
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --success: #10b981;
+    --success-hover: #059669;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    
+    --shadow-flat: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: var(--shadow-flat);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.page-title {
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+.page-subtitle {
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+.back-btn:hover {
+    background-color: var(--input-hover);
+    transform: translateX(-3px);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    height: 55px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    outline: none;
+    border-radius: 14px;
+    padding: 0 18px;
+    color: var(--text-main);
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #3b82f6;
+}
+
+input::placeholder {
+    color: #475569;
+}
+
+.generate-btn {
+    width: 100%;
+    height: 55px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: var(--primary);
+    transition: 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+}
+
+.generate-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.generate-btn + .generate-btn {
+    margin-top: 15px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+}
+
+.generate-btn + .generate-btn:hover {
+    background-color: var(--input-hover);
+}
+
+.destination-box {
+    display: none;
+    margin-top: 30px;
+    text-align: center;
+    color: var(--text-main);
+    padding: 20px;
+    background-color: var(--input-bg);
+    border-radius: 16px;
+    border: 1px dashed #3b82f6;
+}
+
+.day-card {
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.day-card h2 {
+    color: var(--text-main);
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.activity-input {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.activity-input input {
+    flex: 1;
+}
+
+.add-btn {
+    padding: 0 25px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    background-color: var(--success);
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.add-btn:hover {
+    background-color: var(--success-hover);
+}
+
+.activity-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.activity-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 12px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+}
+
+.delete-btn {
+    border: none;
+    background-color: var(--danger);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: var(--danger-hover);
+}
+
+.footer {
+    margin-top: 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+@media(max-width: 768px) {
+    .page-title { font-size: 2rem; }
+    .activity-input { flex-direction: column; }
+    .add-btn { height: 55px; }
+    .container { padding: 25px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <button class="back-btn" onclick="window.location.href='index.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
+    </button>
+
+    <div class="header">
+        <h1 class="page-title">
+            <i class="fa-solid fa-suitcase-rolling" style="color: #c084fc;"></i> Trip Planner
+        </h1>
+        <p class="page-subtitle">
+            Plan your trip day by day and organize activities.
+        </p>
+    </div>
+
+    <div class="form-grid">
+        <input type="text" id="destination" placeholder="Destination (Example: Ooty)">
+        <input type="number" id="days" placeholder="Number of Days">
+    </div>
+
+    <button class="generate-btn" onclick="generatePlan()">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Trip Plan
+    </button>
+
+    <button class="generate-btn" onclick="downloadPlan()">
+        <i class="fa-solid fa-download"></i> Download Trip Plan
+    </button>
+
+    <div id="destinationBox" class="destination-box"></div>
+    <div id="plannerContainer"></div>
+
+    <div class="footer">
+        © 2026 GoVoya • Explore. Plan. Travel.
+    </div>
+
+</div>
+
+<script>
+function generatePlan(){
+    let destination = document.getElementById("destination").value.trim();
+    let days = parseInt(document.getElementById("days").value);
+
+    if(destination === "" || !days){
+        alert("Please enter a destination and the number of days.");
+        return;
+    }
+
+    document.getElementById("destinationBox").style.display = "block";
+    document.getElementById("destinationBox").innerHTML = 
+        "<h2><i class='fa-solid fa-location-dot' style='color:#ef4444;'></i> Destination: " + destination + "</h2>";
+
+    let container = document.getElementById("plannerContainer");
+    container.innerHTML = "";
+
+    for(let i = 1; i <= days; i++){
+        container.innerHTML += `
+        <div class="day-card">
+            <h2><i class="fa-regular fa-calendar" style="color:#60a5fa;"></i> Day ${i}</h2>
+            <div class="activity-input">
+                <input type="text" id="activity-${i}" placeholder="Enter Activity (e.g. Visit Botanical Garden)">
+                <button class="add-btn" onclick="addActivity(${i})">
+                    <i class="fa-solid fa-plus"></i> Add
+                </button>
+            </div>
+            <ul id="list-${i}" class="activity-list"></ul>
+        </div>
+        `;
+    }
+}
+
+function addActivity(day){
+    let input = document.getElementById(`activity-${day}`);
+    let activity = input.value.trim();
+
+    if(activity === ""){
+        return;
+    }
+
+    let list = document.getElementById(`list-${day}`);
+    let li = document.createElement("li");
+
+    li.innerHTML = `
+        <span><i class="fa-solid fa-check" style="color:#10b981; margin-right:8px;"></i> ${activity}</span>
+        <button class="delete-btn" onclick="this.parentElement.remove()">
+            <i class="fa-solid fa-trash"></i>
+        </button>
+    `;
+
+    list.appendChild(li);
+    input.value = "";
+}
+
+function downloadPlan(){
+    let destination = document.getElementById("destination").value.trim();
+    let days = document.getElementsByClassName("day-card");
+
+    if(destination === "" || days.length === 0){
+        alert("Please create a trip plan first.");
+        return;
+    }
+
+    let text = "";
+    text += "=====================================\n";
+    text += "          GOVOYA TRIP PLAN\n";
+    text += "=====================================\n\n";
+    text += "Destination : " + destination + "\n\n";
+
+    for(let i = 0; i < days.length; i++){
+        text += "DAY " + (i + 1) + "\n";
+        text += "------------------------------\n";
+
+        let activities = days[i].querySelectorAll("li span");
+
+        if(activities.length === 0){
+            text += "No activities added.\n";
+        }
+
+        activities.forEach(item => {
+            text += item.textContent + "\n";
+        });
+
+        text += "\n";
+    }
+
+    text += "Generated by GoVoya Travel Assistant\n";
+    text += new Date().toLocaleString();
+
+    let blob = new Blob([text], { type: "text/plain" });
+    let link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = destination.replace(/\s+/g, "_") + "_Trip_Plan.txt";
+    
+    document.body.appendChild(link);
+    link.click();
+    
+    document.body.removeChild(link);
+    URL.revokeObjectURL(link.href);
+}
+</script>
+
+</body>
+</html>

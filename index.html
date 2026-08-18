@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoVoya - Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --card-bg: #151e2e;
+            --card-border: #233045;
+            --card-hover: #1c273b;
+            
+            --hero-bg: #4f46e5;
+            --hero-hover: #4338ca;
+            
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            
+            --shadow-flat: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            width: 100%;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--card-border);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-flat);
+        }
+
+        .nav-brand {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .nav-brand i { color: #60a5fa; }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-main);
+        }
+
+       /* --- Contact Button Styling --- */
+        .nav-contact {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .nav-contact:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-flat);
+        }
+
+        .nav-contact i {
+            font-size: 1.1rem;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            padding: 40px 20px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Bento Grid Container */
+        .bento-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 240px;
+            gap: 20px;
+            max-width: 1150px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        /* Base Bento Card Style */
+        .bento-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 30px;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.2s ease-in-out;
+            box-shadow: var(--shadow-flat);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-5px);
+            background-color: var(--card-hover);
+            border-color: #3b82f6;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+            transition: 0.2s;
+        }
+        
+        .bento-card:hover .card-icon { transform: scale(1.05); }
+
+        .bento-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .bento-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Specific Grid Spans & Colors */
+        
+        .hero-card {
+            grid-column: span 2;
+            grid-row: span 2;
+            background-color: var(--hero-bg);
+            border: none;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .hero-card:hover { background-color: var(--hero-hover); border: none; }
+        .hero-card p { color: #e0e7ff; }
+        .hero-card h1 { font-size: 3rem; font-weight: 700; margin-bottom: 10px; }
+        .hero-card .icon-circle {
+            width: 70px; height: 70px;
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px;
+            background-color: #ffffff; color: var(--hero-bg);
+            margin-bottom: 25px;
+        }
+
+        /* Tall Card */
+        .weather-card { grid-column: span 1; grid-row: span 2; }
+        .weather-card .card-icon { color: #38bdf8; font-size: 55px; }
+
+        /* Square Cards */
+        .fuel-card, .tourist-card, .packing-card, .currency-card { grid-column: span 1; grid-row: span 1; }
+        .fuel-card .card-icon { color: #10b981; }
+        .tourist-card .card-icon { color: #f59e0b; }
+        .packing-card .card-icon { color: #f472b6; }
+        .currency-card .card-icon { color: #22c55e; }
+
+        /* Wide Horizontal Cards */
+        .planner-card, .roadtrip-card, .notes-card {
+            grid-column: span 2;
+            grid-row: span 1;
+            flex-direction: row;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .wide-content { display: flex; flex-direction: column; }
+        
+        .planner-card .card-icon { font-size: 50px; margin-bottom: 0; color: #c084fc; }
+        .roadtrip-card .card-icon { font-size: 50px; margin-bottom: 0; color: #ef4444; }
+        .notes-card .card-icon { font-size: 50px; margin-bottom: 0; color: #14b8a6; }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            padding-bottom: 30px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .bento-container {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 220px;
+            }
+            .hero-card { grid-column: span 2; grid-row: span 1; flex-direction: row; align-items: center; gap: 25px; }
+            .hero-card .icon-circle { margin-bottom: 0; }
+            .hero-card h1 { font-size: 2.2rem; }
+            .weather-card { grid-column: span 1; grid-row: span 1; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .navbar { padding: 15px 25px; }
+            .bento-container { grid-template-columns: 1fr; grid-auto-rows: auto; }
+            .bento-card { grid-column: span 1 !important; grid-row: span 1 !important; min-height: 200px; }
+            .hero-card, .planner-card, .roadtrip-card, .notes-card { flex-direction: column; align-items: flex-start; }
+            .hero-card .icon-circle, .planner-card .card-icon, .roadtrip-card .card-icon, .notes-card .card-icon { margin-bottom: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <i class="fa-solid fa-route"></i> GoVoya
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="planner.html">Trip Planner</a>
+            <a href="fuelcalc.html">Calculators</a>
+            <a href="touristplace.html">Explore</a>
+        </div>
+       <a href="mailto:prabhub1493@gmail.com?subject=GoVoya%20App%20Feedback" class="nav-contact">
+            <i class="fa-regular fa-envelope"></i> Contact
+        </a>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <div class="main-content">
+        <div class="bento-container">
+            
+            <!-- ROW 1 & 2 -->
+            <div class="bento-card hero-card">
+                <div class="icon-circle">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <div>
+                    <h1>GoVoya</h1>
+                    <p>Your complete smart travel dashboard. Plan journeys, calculate expenses, and explore the world in one place.</p>
+                </div>
+            </div>
+
+            <a href="fuelcalc.html" class="bento-card fuel-card">
+                <i class="fa-solid fa-gas-pump card-icon"></i>
+                <div>
+                    <h3>Fuel Estimator</h3>
+                    <p>Calculate route costs.</p>
+                </div>
+            </a>
+
+            <a href="weather.html" class="bento-card weather-card">
+                <i class="fa-solid fa-cloud-sun-rain card-icon"></i>
+                <div>
+                    <h3>Weather Forecast</h3>
+                    <p>Live meteorological data and detailed 7-day outlooks.</p>
+                </div>
+            </a>
+
+            <a href="touristplace.html" class="bento-card tourist-card">
+                <i class="fa-solid fa-map-location-dot card-icon"></i>
+                <div>
+                    <h3>Local Explorer</h3>
+                    <p>Discover sightseeing spots.</p>
+                </div>
+            </a>
+
+            <!-- ROW 3 -->
+            <a href="planner.html" class="bento-card planner-card">
+                <i class="fa-solid fa-suitcase-rolling card-icon"></i>
+                <div class="wide-content">
+                    <h3>Dynamic Trip Planner</h3>
+                    <p>Organize your itinerary day by day and export your travel plans.</p>
+                </div>
+            </a>
+
+            <a href="currency.html" class="bento-card currency-card">
+                <i class="fa-solid fa-money-bill-transfer card-icon"></i>
+                <div>
+                    <h3>Currency</h3>
+                    <p>Live exchange rates.</p>
+                </div>
+            </a>
+
+            <a href="checklist.html" class="bento-card packing-card">
+                <i class="fa-solid fa-list-check card-icon"></i>
+                <div>
+                    <h3>Checklists</h3>
+                    <p>Smart packing guides.</p>
+                </div>
+            </a>
+
+            <!-- ROW 4 -->
+            <a href="roadtrip.html" class="bento-card roadtrip-card">
+                <i class="fa-solid fa-motorcycle card-icon"></i>
+                <div class="wide-content">
+                    <h3>Road Trips & Rides</h3>
+                    <p>Plan scenic routes and log your journey waypoints seamlessly.</p>
+                </div>
+            </a>
+
+            <a href="notes.html" class="bento-card notes-card">
+                <i class="fa-solid fa-note-sticky card-icon"></i>
+                <div class="wide-content">
+                    <h3>Travel Notes</h3>
+                    <p>Jot down quick thoughts, booking references, and important addresses.</p>
+                </div>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            © 2026 GoVoya • Smart Travel Assistant
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GoVoya - Travel Notes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --bg-main: #0b0f19;
+    --card-bg: #151e2e;
+    --card-border: #233045;
+    --input-bg: #1c273b;
+    --input-hover: #2a3a56;
+    
+    --primary: #14b8a6;
+    --primary-hover: #0d9488;
+    --danger: #ef4444;
+    --accent: #14b8a6;
+    
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    
+    --shadow-flat: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    min-height: 100vh; padding: 30px; background-color: var(--bg-main); color: var(--text-main);
+    display: flex; justify-content: center; align-items: flex-start;
+}
+
+.container {
+    width: 100%; max-width: 900px;
+    background-color: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 24px; padding: 40px; box-shadow: var(--shadow-flat);
+}
+
+.header { text-align: center; margin-bottom: 35px; }
+.page-title { font-size: 2.4rem; font-weight: 700; }
+.page-subtitle { color: var(--text-muted); margin-top: 8px; }
+
+.back-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background-color: var(--input-bg); border: 1px solid var(--card-border);
+    color: white; padding: 12px 20px; border-radius: 12px; cursor: pointer;
+    margin-bottom: 25px; transition: 0.2s; font-weight: 500;
+}
+.back-btn:hover { background-color: var(--input-hover); transform: translateX(-3px); }
+
+.editor-box { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+
+input, textarea {
+    width: 100%; background-color: var(--input-bg); border: 1px solid var(--card-border);
+    outline: none; border-radius: 14px; padding: 18px; color: var(--text-main); transition: 0.3s;
+}
+input { height: 55px; font-weight: 600; font-size: 16px; }
+textarea { min-height: 150px; resize: vertical; font-size: 14px; line-height: 1.6; }
+input:focus, textarea:focus { border-color: var(--accent); }
+input::placeholder, textarea::placeholder { color: #475569; font-weight: 400; }
+
+.save-btn {
+    width: 100%; height: 55px; border: none; cursor: pointer; color: white;
+    font-weight: 600; border-radius: 14px; background-color: var(--primary);
+    transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 16px;
+}
+.save-btn:hover { background-color: var(--primary-hover); transform: translateY(-2px); }
+
+.notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
+
+.note-card {
+    background-color: var(--input-bg); border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 20px; position: relative; display: flex; flex-direction: column;
+}
+.note-card h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--text-main); padding-right: 30px; }
+.note-card p { color: var(--text-muted); font-size: 0.9rem; white-space: pre-wrap; flex-grow: 1; }
+.note-date { font-size: 0.75rem; color: #475569; margin-top: 15px; text-align: right; }
+
+.delete-note {
+    position: absolute; top: 15px; right: 15px; background: transparent; border: none;
+    color: var(--text-muted); cursor: pointer; font-size: 16px; transition: 0.2s;
+}
+.delete-note:hover { color: var(--danger); }
+
+.empty-state { text-align: center; color: var(--text-muted); padding: 20px 0; font-style: italic; grid-column: 1 / -1; }
+
+.footer { margin-top: 40px; text-align: center; color: var(--text-muted); font-size: 13px; }
+
+@media(max-width: 768px) { .container { padding: 25px; } .page-title { font-size: 2rem; } .notes-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <button class="back-btn" onclick="window.location.href='index.html'">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </button>
+
+    <div class="header">
+        <h1 class="page-title"><i class="fa-solid fa-note-sticky" style="color: var(--accent);"></i> Travel Notes</h1>
+        <p class="page-subtitle">Save booking IDs, addresses, and quick thoughts securely on your device.</p>
+    </div>
+
+    <div class="editor-box">
+        <input type="text" id="noteTitle" placeholder="Note Title (e.g., Hotel Confirmation)">
+        <textarea id="noteContent" placeholder="Write your details here..."></textarea>
+        <button class="save-btn" onclick="saveNote()">
+            <i class="fa-solid fa-floppy-disk"></i> Save Note
+        </button>
+    </div>
+
+    <div class="notes-grid" id="notesContainer"></div>
+
+    <div class="footer">© 2026 GoVoya • Smart Travel Assistant</div>
+</div>
+
+<script>
+let travelNotes = JSON.parse(localStorage.getItem('govoya_notes')) || [];
+
+function saveNote() {
+    const titleInput = document.getElementById("noteTitle");
+    const contentInput = document.getElementById("noteContent");
+    
+    const title = titleInput.value.trim() || "Untitled Note";
+    const content = contentInput.value.trim();
+
+    if (!content) {
+        alert("Note content cannot be empty.");
+        return;
+    }
+
+    const newNote = {
+        title: title,
+        content: content,
+        date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+    };
+
+    travelNotes.unshift(newNote); // Add to beginning
+    localStorage.setItem('govoya_notes', JSON.stringify(travelNotes));
+    
+    titleInput.value = "";
+    contentInput.value = "";
+    
+    renderNotes();
+}
+
+function deleteNote(index) {
+    if(confirm("Are you sure you want to delete this note?")) {
+        travelNotes.splice(index, 1);
+        localStorage.setItem('govoya_notes', JSON.stringify(travelNotes));
+        renderNotes();
+    }
+}
+
+function renderNotes() {
+    const container = document.getElementById("notesContainer");
+    container.innerHTML = "";
+
+    if (travelNotes.length === 0) {
+        container.innerHTML = `<div class="empty-state">No notes saved yet. Create one above!</div>`;
+        return;
+    }
+
+    travelNotes.forEach((note, index) => {
+        container.innerHTML += `
+            <div class="note-card">
+                <h3>${note.title}</h3>
+                <button class="delete-note" onclick="deleteNote(${index})"><i class="fa-solid fa-trash"></i></button>
+                <p>${note.content}</p>
+                <div class="note-date">${note.date}</div>
+            </div>
+        `;
+    });
+}
+
+// Initial Render
+renderNotes();
+</script>
+</body>
+</html>

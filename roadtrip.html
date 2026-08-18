@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GoVoya - Road Trips & Rides</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --bg-main: #0b0f19;
+    --card-bg: #151e2e;
+    --card-border: #233045;
+    --input-bg: #1c273b;
+    --input-hover: #2a3a56;
+    
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --accent: #ef4444; 
+    
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    
+    --shadow-flat: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    min-height: 100vh; padding: 30px;
+    background-color: var(--bg-main); color: var(--text-main);
+    display: flex; justify-content: center; align-items: flex-start;
+}
+
+.container {
+    width: 100%; max-width: 900px;
+    background-color: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 24px; padding: 40px; box-shadow: var(--shadow-flat);
+}
+
+.header { text-align: center; margin-bottom: 35px; }
+.page-title { font-size: 2.4rem; font-weight: 700; }
+.page-subtitle { color: var(--text-muted); margin-top: 8px; }
+
+.back-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background-color: var(--input-bg); border: 1px solid var(--card-border);
+    color: white; padding: 12px 20px; border-radius: 12px;
+    cursor: pointer; margin-bottom: 25px; transition: 0.2s; font-weight: 500;
+}
+.back-btn:hover { background-color: var(--input-hover); transform: translateX(-3px); }
+
+.route-section {
+    background-color: var(--input-bg); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 25px; margin-bottom: 25px;
+}
+
+.input-group { margin-bottom: 15px; display: flex; flex-direction: column; gap: 8px; }
+.input-group label { color: var(--text-muted); font-size: 0.9rem; }
+
+input {
+    width: 100%; height: 55px; background-color: var(--card-bg);
+    border: 1px solid var(--card-border); outline: none; border-radius: 14px;
+    padding: 0 18px; color: var(--text-main); transition: 0.3s;
+}
+input:focus { border-color: var(--accent); }
+input::placeholder { color: #475569; }
+
+.stop-list { list-style: none; margin: 15px 0; padding-left: 20px; border-left: 2px dashed var(--card-border); }
+.stop-list li {
+    display: flex; justify-content: space-between; align-items: center;
+    background-color: var(--card-bg); padding: 12px 15px; border-radius: 12px;
+    margin-bottom: 10px; position: relative; border: 1px solid var(--card-border);
+}
+.stop-list li::before {
+    content: ''; position: absolute; left: -25px; top: 50%; transform: translateY(-50%);
+    width: 10px; height: 10px; background-color: var(--accent); border-radius: 50%;
+}
+
+.action-btn {
+    width: 100%; height: 55px; border: none; border-radius: 14px;
+    color: white; font-weight: 600; cursor: pointer; transition: 0.2s;
+    display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 15px;
+}
+.btn-add { background-color: var(--input-bg); border: 1px solid var(--card-border); margin-bottom: 20px; }
+.btn-add:hover { background-color: var(--input-hover); }
+.btn-map { background-color: var(--accent); }
+.btn-map:hover { background-color: #b91c1c; transform: translateY(-2px); }
+
+.delete-btn {
+    background: transparent; border: none; color: var(--text-muted);
+    cursor: pointer; transition: 0.2s; font-size: 16px;
+}
+.delete-btn:hover { color: var(--danger); }
+
+.footer { margin-top: 40px; text-align: center; color: var(--text-muted); font-size: 13px; }
+
+@media(max-width: 768px) { .container { padding: 25px; } .page-title { font-size: 2rem; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <button class="back-btn" onclick="window.location.href='index.html'">
+        <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+    </button>
+
+    <div class="header">
+        <h1 class="page-title"><i class="fa-solid fa-motorcycle" style="color: var(--accent);"></i> Road Trips</h1>
+        <p class="page-subtitle">Plan scenic multi-stop routes and log your journey waypoints.</p>
+    </div>
+
+    <div class="route-section">
+        <div class="input-group">
+            <label><i class="fa-regular fa-circle-dot" style="color: #60a5fa;"></i> Start Location</label>
+            <input type="text" id="startLocation" placeholder="e.g. Madurai">
+        </div>
+
+        <ul class="stop-list" id="waypointsList"></ul>
+
+        <div class="input-group" style="margin-top: 20px;">
+            <input type="text" id="newStop" placeholder="Add a pitstop or waypoint...">
+        </div>
+        <button class="action-btn btn-add" onclick="addWaypoint()">
+            <i class="fa-solid fa-plus"></i> Add Stop
+        </button>
+
+        <div class="input-group">
+            <label><i class="fa-solid fa-location-dot" style="color: var(--accent);"></i> Final Destination</label>
+            <input type="text" id="endLocation" placeholder="e.g. Kodaikanal">
+        </div>
+    </div>
+
+    <button class="action-btn btn-map" onclick="openRoute()">
+        <i class="fa-solid fa-map-location-dot"></i> Open Route in Maps
+    </button>
+
+    <div class="footer">© 2026 GoVoya • Smart Travel Assistant</div>
+</div>
+
+<script>
+let waypoints = [];
+
+function addWaypoint() {
+    const input = document.getElementById("newStop");
+    const stopName = input.value.trim();
+    if(stopName === "") return;
+    
+    waypoints.push(stopName);
+    input.value = "";
+    renderWaypoints();
+}
+
+function removeWaypoint(index) {
+    waypoints.splice(index, 1);
+    renderWaypoints();
+}
+
+function renderWaypoints() {
+    const list = document.getElementById("waypointsList");
+    list.innerHTML = "";
+    waypoints.forEach((stop, index) => {
+        list.innerHTML += `
+            <li>
+                <span>${stop}</span>
+                <button class="delete-btn" onclick="removeWaypoint(${index})"><i class="fa-solid fa-xmark"></i></button>
+            </li>
+        `;
+    });
+}
+
+function openRoute() {
+    const start = document.getElementById("startLocation").value.trim();
+    const end = document.getElementById("endLocation").value.trim();
+
+    if(!start || !end) {
+        alert("Please enter both a start location and a final destination.");
+        return;
+    }
+
+    let url = "https://www.google.com/maps/dir/" + encodeURIComponent(start) + "/";
+    waypoints.forEach(stop => {
+        url += encodeURIComponent(stop) + "/";
+    });
+    url += encodeURIComponent(end);
+
+    window.open(url, "_blank");
+}
+</script>
+</body>
+</html>

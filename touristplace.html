@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GoVoya - Tourist Explorer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --bg-main: #0b0f19;
+    --card-bg: #151e2e;
+    --card-border: #233045;
+    --input-bg: #1c273b;
+    --input-hover: #2a3a56;
+    
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --accent: #f59e0b; /* Matching dashboard icon color */
+    
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    
+    --shadow-flat: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: var(--shadow-flat);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.page-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+.page-subtitle {
+    color: var(--text-muted);
+    margin-top: 10px;
+    line-height: 1.8;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+.back-btn:hover {
+    background-color: var(--input-hover);
+    transform: translateX(-3px);
+}
+
+.search-box {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 250px;
+    height: 55px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    outline: none;
+    border-radius: 14px;
+    padding: 0 18px;
+    color: var(--text-main);
+    transition: 0.3s;
+}
+
+.search-box input:focus {
+    border-color: #3b82f6;
+}
+
+.search-box input::placeholder {
+    color: #475569;
+}
+
+.search-btn {
+    height: 55px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-weight: 600;
+    padding: 0 25px;
+    border-radius: 14px;
+    background-color: var(--primary);
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.info-card {
+    display: none;
+    background-color: var(--input-bg);
+    border: 1px dashed #3b82f6;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.info-card h2 {
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+.grid {
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background-color: var(--input-hover);
+    border-color: #3b82f6;
+    box-shadow: var(--shadow-hover);
+}
+
+.card i {
+    font-size: 35px;
+    color: var(--accent);
+    margin-bottom: 15px;
+    transition: 0.2s;
+}
+
+.card:hover i {
+    transform: scale(1.1);
+}
+
+.card h3 {
+    color: var(--text-main);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.card p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.footer {
+    margin-top: 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+@media(max-width: 768px) {
+    .page-title {
+        font-size: 2rem;
+    }
+    .search-box {
+        flex-direction: column;
+    }
+    .container {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <button class="back-btn" onclick="window.location.href='index.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
+    </button>
+
+    <div class="header">
+        <h1 class="page-title">
+            <i class="fa-solid fa-map-location-dot" style="color: var(--accent);"></i> Tourist Explorer
+        </h1>
+        <p class="page-subtitle">
+            Search a destination and instantly discover important places nearby.
+        </p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="locationInput" placeholder="Enter Location (Example: Madurai)">
+        <button class="search-btn" onclick="searchLocation()">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+        </button>
+    </div>
+
+    <div class="info-card" id="infoCard">
+        <h2 id="cityTitle"></h2>
+        <p id="cityDescription"></p>
+    </div>
+
+    <div class="grid" id="cardGrid">
+
+        <div class="card" onclick="searchCategory('Hotels')">
+            <i class="fa-solid fa-hotel"></i>
+            <h3>Hotels Nearby</h3>
+            <p>Find hotels and accommodations.</p>
+        </div>
+
+        <div class="card" onclick="searchCategory('Temples')">
+            <i class="fa-solid fa-gopuram"></i>
+            <h3>Temples Nearby</h3>
+            <p>Discover temples and religious places.</p>
+        </div>
+
+        <div class="card" onclick="searchCategory('Cafes')">
+            <i class="fa-solid fa-mug-hot"></i>
+            <h3>Cafes Nearby</h3>
+            <p>Explore cafes and coffee shops.</p>
+        </div>
+
+        <div class="card" onclick="searchCategory('Restaurants')">
+            <i class="fa-solid fa-utensils"></i>
+            <h3>Restaurants Nearby</h3>
+            <p>Find restaurants and food spots.</p>
+        </div>
+
+        <div class="card" onclick="searchCategory('Shopping Malls')">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <h3>Shopping Malls</h3>
+            <p>Explore shopping centers.</p>
+        </div>
+
+        <div class="card" onclick="searchCategory('Tourist Attractions')">
+            <i class="fa-solid fa-camera-retro"></i>
+            <h3>Tourist Attractions</h3>
+            <p>Discover famous landmarks.</p>
+        </div>
+
+        <div class="card" onclick="searchCategory('Hospitals')">
+            <i class="fa-solid fa-hospital"></i>
+            <h3>Hospitals Nearby</h3>
+            <p>Locate healthcare facilities.</p>
+        </div>
+
+        <div class="card" onclick="searchCategory('Petrol Bunks')">
+            <i class="fa-solid fa-gas-pump"></i>
+            <h3>Petrol Bunks</h3>
+            <p>Find nearby fuel stations.</p>
+        </div>
+
+        <div class="card" onclick="searchCategory('Railway Stations')">
+            <i class="fa-solid fa-train"></i>
+            <h3>Railway Stations</h3>
+            <p>Locate nearby railway stations.</p>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 GoVoya • Explore. Plan. Travel.
+    </div>
+
+</div>
+
+<script>
+let selectedLocation = "";
+
+function searchLocation(){
+    let city = document.getElementById("locationInput").value.trim();
+
+    if(city === ""){
+        alert("Please enter a location.");
+        return;
+    }
+
+    selectedLocation = city;
+
+    document.getElementById("infoCard").style.display = "block";
+    document.getElementById("cardGrid").style.display = "grid";
+
+    document.getElementById("cityTitle").innerHTML = 
+        '<i class="fa-solid fa-location-dot" style="color: #ef4444;"></i> ' + city;
+
+    document.getElementById("cityDescription").innerHTML = 
+        city + " is your selected destination. Click any category below to explore places nearby.";
+}
+
+function searchCategory(category){
+    let query = category + " in " + selectedLocation;
+    window.open("https://www.google.com/search?q=" + encodeURIComponent(query), "_blank");
+}
+</script>
+
+</body>
+</html>

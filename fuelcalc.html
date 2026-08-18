@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Trip Fuel Cost Calculator</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --bg-main: #0b0f19;
+    --card-bg: #151e2e;
+    --card-border: #233045;
+    --input-bg: #1c273b;
+    
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --success: #10b981;
+    --success-hover: #059669;
+    
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    
+    --shadow-flat: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: var(--shadow-flat);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+.header p {
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.input-group input {
+    height: 55px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    color: var(--text-main);
+    padding: 0 18px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #3b82f6;
+}
+
+.input-group input::placeholder {
+    color: #475569;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.btn-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+button {
+    flex: 1;
+    border: none;
+    cursor: pointer;
+    border-radius: 14px;
+    height: 58px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.map-btn {
+    background-color: var(--success);
+    color: white;
+}
+
+.map-btn:hover {
+    background-color: var(--success-hover);
+}
+
+.calc-btn {
+    background-color: var(--primary);
+    color: white;
+}
+
+.calc-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+.result {
+    display: none;
+    margin-top: 30px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+}
+
+.card i {
+    font-size: 28px;
+    color: #60a5fa;
+    margin-bottom: 12px;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: 0.2s;
+    width: fit-content;
+}
+
+.back-btn:hover {
+    background-color: #2a3a56;
+    transform: translateX(-3px);
+}
+
+.card h3 {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.card p {
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.footer {
+    margin-top: 25px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+@media(max-width: 768px) {
+    .grid { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
+    .btn-group { flex-direction: column; }
+    .header h1 { font-size: 1.8rem; }
+    .container { padding: 25px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    
+    <button class="back-btn" onclick="goBack()">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
+    </button>
+
+    <div class="header">
+        <h1><i class="fa-solid fa-route" style="color: #60a5fa;"></i> Trip Cost Calculator</h1>
+        <p>Estimate your travel fuel expenses quickly</p>
+    </div>
+
+    <div class="grid">
+        <div class="input-group">
+            <label>Start Location</label>
+            <input type="text" id="start" placeholder="Madurai">
+        </div>
+
+        <div class="input-group">
+            <label>Destination</label>
+            <input type="text" id="end" placeholder="Chennai">
+        </div>
+
+        <div class="input-group">
+            <label>Distance (KM)</label>
+            <input type="number" id="distance" placeholder="0">
+        </div>
+
+        <div class="input-group">
+            <label>Mileage (KM/L)</label>
+            <input type="number" id="mileage" placeholder="0">
+        </div>
+
+        <div class="input-group full">
+            <label>Fuel Price (₹ / Liter)</label>
+            <input type="number" id="fuelPrice" placeholder="0">
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <button class="map-btn" onclick="openMap()">
+            <i class="fa-solid fa-map-location-dot"></i> View Route
+        </button>
+        <button class="calc-btn" onclick="calculateCost()">
+            <i class="fa-solid fa-calculator"></i> Calculate
+        </button>
+    </div>
+
+    <div class="result" id="result">
+        <div class="cards">
+            <div class="card">
+                <i class="fa-solid fa-road"></i>
+                <h3>Distance</h3>
+                <p id="distanceOut">0</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-gas-pump" style="color: #10b981;"></i>
+                <h3>Fuel Needed</h3>
+                <p id="fuelOut">0</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-indian-rupee-sign" style="color: #f59e0b;"></i>
+                <h3>Total Cost</h3>
+                <p id="costOut">0</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Designed for accurate trip planning
+    </div>
+
+</div>
+
+<script>
+function openMap(){
+    let start = document.getElementById("start").value;
+    let end = document.getElementById("end").value;
+
+    if(!start || !end){
+        alert("Please enter both locations");
+        return;
+    }
+
+    window.open(
+        "https://www.google.com/maps/dir/" +
+        encodeURIComponent(start) +
+        "/" +
+        encodeURIComponent(end),
+        "_blank"
+    );
+}
+
+function goBack(){
+    window.location.href = "index.html";
+}
+
+function calculateCost(){
+    let distance = parseFloat(document.getElementById("distance").value);
+    let mileage = parseFloat(document.getElementById("mileage").value);
+    let fuelPrice = parseFloat(document.getElementById("fuelPrice").value);
+
+    if(isNaN(distance) || isNaN(mileage) || isNaN(fuelPrice)){
+        alert("Please fill all fields");
+        return;
+    }
+
+    let fuel = distance / mileage;
+    let cost = fuel * fuelPrice;
+
+    document.getElementById("distanceOut").innerHTML = distance.toFixed(0) + " km";
+    document.getElementById("fuelOut").innerHTML = fuel.toFixed(2) + " L";
+    document.getElementById("costOut").innerHTML = "₹" + cost.toFixed(0);
+    document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,327 @@
+/* =========================================================
+   GOVOYA — SHARED THEME
+   Typography + reusable design tokens
+   ========================================================= */
+
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+body {
+    font-family: "DM Sans", sans-serif;
+}
+
+
+/* Main large headings */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Outfit", sans-serif;
+
+    color: var(--text);
+
+    font-weight: 800;
+
+    letter-spacing: -.045em;
+}
+
+
+/* =========================================================
+   HEADING SCALE
+   ========================================================= */
+
+:root {
+
+    --gv-h1:
+        clamp(
+            58px,
+            8vw,
+            110px
+        );
+
+    --gv-h2:
+        clamp(
+            38px,
+            5vw,
+            68px
+        );
+
+    --gv-h3:
+        clamp(
+            25px,
+            3vw,
+            38px
+        );
+
+    --gv-body:
+        15px;
+
+    --gv-small:
+        13px;
+}
+
+
+/* =========================================================
+   HEADING CLASSES
+   ========================================================= */
+
+.gv-h1 {
+    font-family: "Outfit", sans-serif;
+
+    font-size: var(--gv-h1);
+
+    line-height: .9;
+
+    letter-spacing: -.055em;
+
+    font-weight: 800;
+}
+
+
+.gv-h2 {
+    font-family: "Outfit", sans-serif;
+
+    font-size: var(--gv-h2);
+
+    line-height: .92;
+
+    letter-spacing: -.05em;
+
+    font-weight: 800;
+}
+
+
+.gv-h3 {
+    font-family: "Outfit", sans-serif;
+
+    font-size: var(--gv-h3);
+
+    line-height: 1;
+
+    letter-spacing: -.04em;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   BODY TEXT
+   ========================================================= */
+
+.gv-body {
+    font-family: "DM Sans", sans-serif;
+
+    font-size: var(--gv-body);
+
+    line-height: 1.65;
+
+    color: var(--text-soft);
+}
+
+
+.gv-small {
+    font-family: "DM Sans", sans-serif;
+
+    font-size: var(--gv-small);
+
+    line-height: 1.5;
+
+    color: var(--text-soft);
+}
+
+
+/* =========================================================
+   MONOSPACE UI TEXT
+   ========================================================= */
+
+.gv-mono {
+    font-family: "DM Mono", monospace;
+
+    font-size: 11px;
+
+    letter-spacing: .08em;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   COLORED TEXT
+   ========================================================= */
+
+.gv-orange {
+    color: var(--orange);
+}
+
+.gv-purple {
+    color: var(--purple);
+}
+
+.gv-green {
+    color: var(--green);
+}
+
+.gv-blue {
+    color: var(--blue);
+}
+
+.gv-pink {
+    color: var(--pink);
+}
+
+
+/* =========================================================
+   DESIGN TOKENS
+   ========================================================= */
+
+.govoya-card {
+    border-radius: var(--radius-md);
+
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    box-shadow:
+        0 10px 30px rgba(23, 21, 29, .035);
+}
+
+
+.govoya-card-lg {
+    border-radius: var(--radius-lg);
+
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    box-shadow:
+        0 12px 35px rgba(23, 21, 29, .04);
+}
+
+
+/* =========================================================
+   COLORED CARD SYSTEM
+   ========================================================= */
+
+.govoya-orange {
+    background: var(--orange);
+    color: #ffffff;
+}
+
+
+.govoya-purple {
+    background: var(--purple);
+    color: #ffffff;
+}
+
+
+.govoya-green {
+    background: var(--green);
+    color: var(--text);
+}
+
+
+.govoya-black {
+    background: var(--black);
+    color: #ffffff;
+}
+
+
+.govoya-blue {
+    background: var(--blue);
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   HOVER EFFECT
+   ========================================================= */
+
+.govoya-hover {
+    transition:
+        transform .3s var(--ease),
+        box-shadow .3s var(--ease);
+}
+
+
+.govoya-hover:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 18px 40px rgba(23,21,29,.10);
+}
+
+
+/* =========================================================
+   SPACING
+   ========================================================= */
+
+.gv-section {
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+
+.gv-section-small {
+    padding-top: 55px;
+    padding-bottom: 55px;
+}
+
+
+.gv-gap-sm {
+    gap: 10px;
+}
+
+.gv-gap-md {
+    gap: 20px;
+}
+
+.gv-gap-lg {
+    gap: 35px;
+}
+
+
+/* =========================================================
+   RESPONSIVE TYPOGRAPHY
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    :root {
+
+        --gv-h1:
+            clamp(
+                48px,
+                14vw,
+                82px
+            );
+
+        --gv-h2:
+            clamp(
+                34px,
+                10vw,
+                55px
+            );
+
+        --gv-h3:
+            clamp(
+                24px,
+                7vw,
+                34px
+            );
+    }
+
+    .gv-section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .gv-section-small {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+}
